@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Blog - Desa Girimekar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom styles for dropdown menus */
+    .dropdown:hover .dropdown-menu {
+      display: block;
+    }
+    
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      background-color: white;
+      min-width: 200px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      z-index: 1000;
+      border-radius: 0.375rem;
+      overflow: hidden;
+    }
+    
+    .dropdown-menu a {
+      color: #333;
+      padding: 12px 16px;
+      text-decoration: none;
+      display: block;
+      border-bottom: 1px solid #f1f1f1;
+    }
+    
+    .dropdown-menu a:hover {
+      background-color: #f1f1f1;
+      color: #0d9488;
+    }
+    
+    /* Mobile menu styles */
+    .mobile-menu {
+      display: none;
+    }
+    
+    @media (max-width: 768px) {
+      .desktop-menu {
+        display: none;
+      }
+      
+      .mobile-menu {
+        display: block;
+      }
+      
+      .mobile-menu-items {
+        display: none;
+        background-color: #0d9488;
+        position: absolute;
+        width: 100%;
+        left: 0;
+        top: 100%;
+        z-index: 1000;
+      }
+      
+      .mobile-menu-items.active {
+        display: block;
+      }
+      
+      .mobile-menu-items a {
+        display: block;
+        padding: 12px 16px;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+      }
+      
+      .mobile-submenu {
+        display: none;
+        background-color: #0d9488;
+        padding-left: 20px;
+      }
+      
+      .mobile-submenu.active {
+        display: block;
+      }
+      
+      .menu-toggle {
+        display: block;
+      }
+    }
+    
+    /* Breadcrumb styles */
+    .breadcrumb {
+      padding: 10px 0;
+      font-size: 0.9rem;
+    }
+    
+    .breadcrumb a {
+      color: #0d9488;
+    }
+    
+    .breadcrumb span {
+      color: #6b7280;
+    }
+    
+    /* Blog content styles */
+    .blog-content h2 {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin: 1.5rem 0 1rem 0;
+      color: #0d9488;
+    }
+    
+    .blog-content p {
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+    
+    .blog-content ul, .blog-content ol {
+      margin-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .blog-content blockquote {
+      border-left: 4px solid #0d9488;
+      padding-left: 1rem;
+      margin: 1.5rem 0;
+      font-style: italic;
+      color: #6b7280;
+    }
+    
+    /* Share buttons */
+    .share-buttons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      margin-right: 8px;
+      color: white;
+      text-decoration: none;
+    }
+    
+    .facebook { background-color: #3b5998; }
+    .twitter { background-color: #1da1f2; }
+    .whatsapp { background-color: #25d366; }
+    
+    /* Related articles */
+    .related-article {
+      transition: transform 0.3s;
+    }
+    
+    .related-article:hover {
+      transform: translateY(-5px);
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+  <!-- HEADER -->
+  <header class="relative">
+    <img src="https://source.unsplash.com/1600x400/?village,mountain" class="w-full h-60 object-cover" alt="Banner Desa">
+    <div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center text-white">
+      <h1 class="text-3xl font-bold">Desa Girimekar</h1>
+      <p class="text-sm">Kec. Cilengkrang, Kab. Bandung, Provinsi Jawa Barat</p>
+    </div>
+  </header>
+
+  <!-- NAVBAR -->
+  <nav class="bg-teal-600 text-white sticky top-0 z-50">
+    <div class="container mx-auto flex justify-between items-center px-4 py-3">
+      <!-- Desktop Menu -->
+      <ul class="desktop-menu flex space-x-6">
+        <li class="dropdown relative">
+          <a href="#" class="hover:underline flex items-center">Profil Desa <i class="fas fa-chevron-down ml-1 text-xs"></i></a>
+          <div class="dropdown-menu">
+            <a href="#">Sejarah Desa</a>
+            <a href="#">Visi & Misi</a>
+            <a href="#">Demografi</a>
+            <a href="#">Potensi Desa</a>
+          </div>
+        </li>
+        <li class="dropdown relative">
+          <a href="#" class="hover:underline flex items-center">Pemerintahan <i class="fas fa-chevron-down ml-1 text-xs"></i></a>
+          <div class="dropdown-menu">
+            <a href="#">Struktur Organisasi</a>
+            <a href="#">Perangkat Desa</a>
+            <a href="#">Badan Permusyawaratan Desa</a>
+            <a href="#">Laporan Kinerja</a>
+          </div>
+        </li>
+        <li class="dropdown relative">
+          <a href="#" class="hover:underline flex items-center">Lembaga <i class="fas fa-chevron-down ml-1 text-xs"></i></a>
+          <div class="dropdown-menu">
+            <a href="#">LPMD</a>
+            <a href="#">PKK</a>
+            <a href="#">Karang Taruna</a>
+            <a href="#">BUMDes</a>
+          </div>
+        </li>
+        <li class="dropdown relative">
+          <a href="#" class="hover:underline flex items-center">Produk Hukum <i class="fas fa-chevron-down ml-1 text-xs"></i></a>
+          <div class="dropdown-menu">
+            <a href="#">Peraturan Desa</a>
+            <a href="#">Peraturan Kepala Desa</a>
+            <a href="#">Keputusan Kepala Desa</a>
+            <a href="#">Produk Hukum Lainnya</a>
+          </div>
+        </li>
+        <li class="dropdown relative">
+          <a href="#" class="hover:underline flex items-center">Informasi Publik <i class="fas fa-chevron-down ml-1 text-xs"></i></a>
+          <div class="dropdown-menu">
+            <a href="blog-detail.html">Berita Desa</a>
+            <a href="static-page.html">Pengumuman</a>
+            <a href="#">Galeri Foto</a>
+            <a href="#">Galeri Video</a>
+            <a href="#">Data Statistik</a>
+          </div>
+        </li>
+      </ul>
+      
+      <!-- Mobile Menu Toggle -->
+      <div class="mobile-menu">
+        <button id="menuToggle" class="text-white focus:outline-none">
+          <i class="fas fa-bars text-xl"></i>
+        </button>
+        <div id="mobileMenuItems" class="mobile-menu-items">
+          <a href="#" class="flex justify-between items-center" onclick="toggleSubmenu('profil')">
+            Profil Desa <i class="fas fa-chevron-down"></i>
+          </a>
+          <div id="profil" class="mobile-submenu">
+            <a href="#">Sejarah Desa</a>
+            <a href="#">Visi & Misi</a>
+            <a href="#">Demografi</a>
+            <a href="#">Potensi Desa</a>
+          </div>
+          
+          <a href="#" class="flex justify-between items-center" onclick="toggleSubmenu('pemerintahan')">
+            Pemerintahan <i class="fas fa-chevron-down"></i>
+          </a>
+          <div id="pemerintahan" class="mobile-submenu">
+            <a href="#">Struktur Organisasi</a>
+            <a href="#">Perangkat Desa</a>
+            <a href="#">Badan Permusyawaratan Desa</a>
+            <a href="#">Laporan Kinerja</a>
+          </div>
+          
+          <a href="#" class="flex justify-between items-center" onclick="toggleSubmenu('lembaga')">
+            Lembaga <i class="fas fa-chevron-down"></i>
+          </a>
+          <div id="lembaga" class="mobile-submenu">
+            <a href="#">LPMD</a>
+            <a href="#">PKK</a>
+            <a href="#">Karang Taruna</a>
+            <a href="#">BUMDes</a>
+          </div>
+          
+          <a href="#" class="flex justify-between items-center" onclick="toggleSubmenu('hukum')">
+            Produk Hukum <i class="fas fa-chevron-down"></i>
+          </a>
+          <div id="hukum" class="mobile-submenu">
+            <a href="#">Peraturan Desa</a>
+            <a href="#">Peraturan Kepala Desa</a>
+            <a href="#">Keputusan Kepala Desa</a>
+            <a href="#">Produk Hukum Lainnya</a>
+          </div>
+          
+          <a href="#" class="flex justify-between items-center" onclick="toggleSubmenu('informasi')">
+            Informasi Publik <i class="fas fa-chevron-down"></i>
+          </a>
+          <div id="informasi" class="mobile-submenu">
+            <a href="blog-detail.html">Berita Desa</a>
+            <a href="static-page.html">Pengumuman</a>
+            <a href="#">Galeri Foto</a>
+            <a href="#">Galeri Video</a>
+            <a href="#">Data Statistik</a>
+          </div>
+        </div>
+      </div>
+      
+      <button class="bg-white text-teal-600 px-3 py-1 rounded-lg hidden md:block">Login Admin</button>
+    </div>
+  </nav>
+
+  <!-- Breadcrumb -->
+  <div class="container mx-auto px-4">
+    <div class="breadcrumb">
+      <a href="index.html">Beranda</a> > 
+      <a href="#">Berita Desa</a> > 
+      <span>Detail Berita</span>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="container mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6 px-4">
+    
+    <!-- BLOG CONTENT -->
+    <section class="lg:col-span-2">
+      <article class="bg-white shadow rounded-lg overflow-hidden">
+        <!-- Blog Header -->
+        <img src="https://source.unsplash.com/900x400/?culture,indonesia" class="w-full h-64 object-cover" alt="Gambar Berita">
+        <div class="p-6">
+          <h1 class="text-2xl font-bold mb-2">Pojok Si Cepot di Desa Girimekar: Melestarikan Budaya Sunda</h1>
+          <div class="flex items-center text-sm text-gray-500 mb-4">
+            <span><i class="far fa-calendar-alt mr-1"></i> 15 Maret 2024</span>
+            <span class="mx-2">•</span>
+            <span><i class="far fa-user mr-1"></i> Administrator</span>
+            <span class="mx-2">•</span>
+            <span><i class="far fa-folder mr-1"></i> Budaya</span>
+          </div>
+          
+          <!-- Blog Content -->
+          <div class="blog-content">
+            <p class="text-lg font-medium text-gray-700 mb-4">Desa Girimekar kembali menunjukkan komitmennya dalam melestarikan budaya Sunda dengan meresmikan "Pojok Si Cepot", sebuah ruang interaktif yang didedikasikan untuk mengenalkan wayang golek dan kesenian tradisional Sunda kepada generasi muda.</p>
+            
+            <p>Peresmian yang berlangsung pada Sabtu, 14 Maret 2024 ini dihadiri oleh Kepala Desa Girimekar, perangkat desa, tokoh masyarakat, serta puluhan anak-anak yang antusias menyambut kehadiran ruang edukasi budaya ini.</p>
+            
+            <h2>Fasilitas Pojok Si Cepot</h2>
+            
+            <p>Pojok Si Cepot dilengkapi dengan berbagai fasilitas menarik, antara lain:</p>
+            
+            <ul class="list-disc pl-5 mb-4">
+              <li>Koleksi wayang golek karakter Si Cepot dan tokoh Punakawan lainnya</li>
+              <li>Area workshop untuk belajar membuat wayang sederhana</li>
+              <li>Perpustakaan mini berisi buku-buku cerita rakyat Sunda</li>
+              <li>Layar untuk pemutaran film pendek tentang budaya Sunda</li>
+              <li>Panggung kecil untuk pertunjukan wayang mini</li>
+            </ul>
+            
+            <blockquote>
+              "Melestarikan budaya bukan hanya tentang menjaga tradisi, tetapi juga tentang membuatnya relevan untuk generasi sekarang dan mendatang," ujar Asep Saepudin, Kepala Desa Girimekar, dalam sambutannya.
+            </blockquote>
+            
+            <h2>Program Rutin</h2>
+            
+            <p>Pojok Si Cepot akan mengadakan berbagai program rutin setiap akhir pekan, seperti:</p>
+            
+            <ol class="list-decimal pl-5 mb-4">
+              <li>Workshop membuat wayang dari bahan sederhana</li>
+              <li>Pertunjukan wayang golek mini setiap Sabtu sore</li>
+              <li>Kelas mendongeng cerita rakyat Sunda</li>
+              <li>Lomba mewarnai karakter wayang untuk anak-anak</li>
+            </ol>
+            
+            <p>Diharapkan dengan adanya Pojok Si Cepot ini, anak-anak Desa Girimekar dapat lebih mengenal dan mencintai budaya Sunda, sekaligus menjadi wahana edukasi yang menyenangkan bagi seluruh masyarakat.</p>
+            
+            <div class="bg-teal-50 p-4 rounded-lg mt-6">
+              <h3 class="font-bold text-teal-800 mb-2">Informasi Kunjungan</h3>
+              <p><strong>Lokasi:</strong> Balai Desa Girimekar</p>
+              <p><strong>Waktu:</strong> Senin-Jumat: 08.00-16.00, Sabtu-Minggu: 09.00-15.00</p>
+              <p><strong>Kontak:</strong> 0812-3456-7890 (Bpk. Dedi - Pengelola)</p>
+            </div>
+          </div>
+          
+          <!-- Share Buttons -->
+          <div class="mt-8 pt-6 border-t border-gray-200">
+            <p class="text-sm font-medium text-gray-700 mb-3">Bagikan artikel ini:</p>
+            <div class="share-buttons">
+              <a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="twitter"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+      </article>
+      
+      <!-- Related Articles -->
+      <div class="mt-8">
+        <h3 class="text-xl font-bold mb-4">Berita Terkait</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <article class="bg-white shadow rounded-lg overflow-hidden related-article">
+            <img src="https://source.unsplash.com/400x200/?festival,indonesia" class="w-full h-40 object-cover" alt="Festival Budaya">
+            <div class="p-4">
+              <h4 class="font-semibold">Festival Budaya Desa Girimekar 2024</h4>
+              <p class="text-sm text-gray-500 mt-2">10 Februari 2024</p>
+            </div>
+          </article>
+          <article class="bg-white shadow rounded-lg overflow-hidden related-article">
+            <img src="https://source.unsplash.com/400x200/?workshop,art" class="w-full h-40 object-cover" alt="Workshop Batik">
+            <div class="p-4">
+              <h4 class="font-semibold">Workshop Membatik untuk Pemula</h4>
+              <p class="text-sm text-gray-500 mt-2">5 Januari 2024</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIDEBAR -->
+    <aside class="space-y-6">
+      <!-- Informasi -->
+      <div class="bg-white shadow rounded-lg p-4">
+        <h4 class="font-bold border-b pb-2 mb-2">Informasi COVID-19</h4>
+        <p class="text-sm">Klik gambar dibawah ini...</p>
+        <img src="https://source.unsplash.com/400x200/?health" class="w-full rounded mt-2">
+      </div>
+
+      <!-- Peta -->
+      <div class="bg-white shadow rounded-lg p-4">
+        <h4 class="font-bold border-b pb-2 mb-2">Peta Desa</h4>
+        <img src="https://source.unsplash.com/400x200/?map" class="w-full rounded">
+      </div>
+
+      <!-- Statistik -->
+      <div class="bg-white shadow rounded-lg p-4">
+        <h4 class="font-bold border-b pb-2 mb-2">Statistik Penduduk</h4>
+        <div class="h-32 flex items-center justify-center text-gray-500 bg-gray-100 rounded">
+          <div class="text-center">
+            <p class="text-sm">Total Penduduk: 5.250</p>
+            <p class="text-sm">Laki-laki: 2.650</p>
+            <p class="text-sm">Perempuan: 2.600</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Kontak -->
+      <div class="bg-white shadow rounded-lg p-4">
+        <h4 class="font-bold border-b pb-2 mb-2">Kontak Kami</h4>
+        <div class="space-y-2 text-sm">
+          <p><i class="fas fa-map-marker-alt mr-2 text-teal-600"></i> Jl. Desa Girimekar No. 123</p>
+          <p><i class="fas fa-phone mr-2 text-teal-600"></i> (022) 1234567</p>
+          <p><i class="fas fa-envelope mr-2 text-teal-600"></i> info@desagirimekar.id</p>
+        </div>
+      </div>
+      
+      <!-- Berita Terpopuler -->
+      <div class="bg-white shadow rounded-lg p-4">
+        <h4 class="font-bold border-b pb-2 mb-2">Berita Terpopuler</h4>
+        <div class="space-y-3">
+          <div class="flex items-start">
+            <div class="bg-teal-100 text-teal-800 rounded-full w-8 h-8 flex items-center justify-center mr-3 flex-shrink-0">1</div>
+            <div>
+              <p class="text-sm font-medium">Pelantikan Ketua RW Masa Bakti 2025-2030</p>
+              <p class="text-xs text-gray-500">2 Februari 2025</p>
+            </div>
+          </div>
+          <div class="flex items-start">
+            <div class="bg-teal-100 text-teal-800 rounded-full w-8 h-8 flex items-center justify-center mr-3 flex-shrink-0">2</div>
+            <div>
+              <p class="text-sm font-medium">Aktivasi Identitas Kependudukan Digital</p>
+              <p class="text-xs text-gray-500">1 Maret 2024</p>
+            </div>
+          </div>
+          <div class="flex items-start">
+            <div class="bg-teal-100 text-teal-800 rounded-full w-8 h-8 flex items-center justify-center mr-3 flex-shrink-0">3</div>
+            <div>
+              <p class="text-sm font-medium">Festival Budaya Desa Girimekar 2024</p>
+              <p class="text-xs text-gray-500">15 April 2024</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-800 text-gray-300 mt-10">
+    <div class="container mx-auto px-4 py-6 flex flex-col lg:flex-row justify-between items-center">
+      <div class="text-center lg:text-left">
+        <p class="font-bold text-lg mb-2">Desa Girimekar</p>
+        <p>Kec. Cilengkrang, Kab. Bandung, Jawa Barat</p>
+        <p>&copy; 2025 Desa Girimekar. Semua hak dilindungi.</p>
+      </div>
+      <div class="flex space-x-4 mt-3 lg:mt-0">
+        <a href="#" class="hover:text-white"><i class="fab fa-facebook text-xl"></i></a>
+        <a href="#" class="hover:text-white"><i class="fab fa-instagram text-xl"></i></a>
+        <a href="#" class="hover:text-white"><i class="fab fa-youtube text-xl"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle functionality
+    document.getElementById('menuToggle').addEventListener('click', function() {
+      const menuItems = document.getElementById('mobileMenuItems');
+      menuItems.classList.toggle('active');
+    });
+    
+    // Function to toggle submenus in mobile view
+    function toggleSubmenu(id) {
+      event.preventDefault();
+      const submenu = document.getElementById(id);
+      submenu.classList.toggle('active');
+    }
+    
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', function(event) {
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileMenuItems = document.getElementById('mobileMenuItems');
+      
+      if (!menuToggle.contains(event.target) && !mobileMenuItems.contains(event.target)) {
+        mobileMenuItems.classList.remove('active');
+        
+        // Also close all submenus
+        const submenus = document.querySelectorAll('.mobile-submenu');
+        submenus.forEach(submenu => {
+          submenu.classList.remove('active');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

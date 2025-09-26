@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CorpX - Innovative Business Solutions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Inter', sans-serif;
+    }
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+    .section-padding {
+      padding: 80px 0;
+    }
+    .hero-height {
+      height: 100vh;
+      min-height: 700px;
+    }
+    .smooth-scroll {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 smooth-scroll">
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300">
+    <div class="container mx-auto flex justify-between items-center px-6 py-4">
+      <h1 class="text-2xl font-bold gradient-text">CorpX</h1>
+      <ul class="hidden md:flex space-x-8 font-medium">
+        <li><a href="#home" class="hover:text-blue-600 transition-colors">Home</a></li>
+        <li><a href="#about" class="hover:text-blue-600 transition-colors">About</a></li>
+        <li><a href="#services" class="hover:text-blue-600 transition-colors">Services</a></li>
+        <li><a href="#team" class="hover:text-blue-600 transition-colors">Team</a></li>
+        <li><a href="#news" class="hover:text-blue-600 transition-colors">News</a></li>
+        <li><a href="#faq" class="hover:text-blue-600 transition-colors">FAQ</a></li>
+        <li><a href="#contact" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">Contact</a></li>
+      </ul>
+      <button class="md:hidden text-gray-600">
+        <i class="fas fa-bars text-xl"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- APP ROOT -->
+  <div id="app">
+    <!-- HERO SLIDER -->
+    <section id="home" class="relative hero-height flex items-center justify-center overflow-hidden">
+      <div class="absolute inset-0 gradient-bg"></div>
+      <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-10 left-10 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-bounce"></div>
+        <div class="absolute top-40 right-10 w-72 h-72 bg-yellow-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-bounce" style="animation-delay: 2000ms;"></div>
+        <div class="absolute bottom-40 left-20 w-72 h-72 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-bounce" style="animation-delay: 4000ms;"></div>
+      </div>
+      <div class="relative z-10 text-center text-white px-6 max-w-4xl">
+        <h2 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">Innovative Solutions for Your Business Growth</h2>
+        <p class="text-xl mb-8 opacity-90">We help organizations innovate and grow through cutting-edge technology and strategic consulting.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="#about" class="px-8 py-3 bg-white text-blue-600 rounded-lg font-semibold shadow-lg hover:bg-gray-100 transition-colors">Learn More</a>
+          <a href="#contact" class="px-8 py-3 bg-transparent border-2 border-white text-white rounded-lg font-semibold hover:bg-white/10 transition-colors">Get Started</a>
+        </div>
+      </div>
+      <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <a href="#about" class="text-white text-2xl"><i class="fas fa-chevron-down"></i></a>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section-padding">
+      <div class="container mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+        <div class="relative">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+               class="rounded-2xl shadow-xl">
+          <div class="absolute -bottom-6 -right-6 bg-blue-600 text-white p-6 rounded-2xl shadow-xl">
+            <h4 class="text-xl font-bold mb-2">10+ Years</h4>
+            <p class="opacity-90">Industry Experience</p>
+          </div>
+        </div>
+        <div>
+          <span class="text-blue-600 font-semibold uppercase tracking-wider">About Us</span>
+          <h3 class="text-4xl font-bold mb-6 mt-2">Driving Digital Transformation</h3>
+          <p class="mb-6 text-gray-600 text-lg">CorpX is a leading provider of digital transformation solutions. We help organizations innovate and grow through technology, strategic consulting, and implementation excellence.</p>
+          <div class="space-y-4 mb-8">
+            <div class="flex items-center">
+              <i class="fas fa-check-circle text-blue-500 mr-3"></i>
+              <span class="text-gray-700">Customized solutions for your business needs</span>
+            </div>
+            <div class="flex items-center">
+              <i class="fas fa-check-circle text-blue-500 mr-3"></i>
+              <span class="text-gray-700">Expert team with proven track record</span>
+            </div>
+            <div class="flex items-center">
+              <i class="fas fa-check-circle text-blue-500 mr-3"></i>
+              <span class="text-gray-700">Global reach with local expertise</span>
+            </div>
+          </div>
+          <a href="#services" class="px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors inline-flex items-center">
+            Our Services <i class="fas fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section-padding bg-gray-100">
+      <div class="container mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-blue-600 font-semibold uppercase tracking-wider">Our Services</span>
+          <h3 class="text-4xl font-bold mb-4 mt-2">Solutions for Your Business</h3>
+          <p class="text-gray-600 text-lg">We offer a comprehensive range of services designed to help your business thrive in the digital age.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div v-for="(s,i) in services" :key="i" class="bg-white rounded-2xl p-8 shadow-md card-hover">
+            <div class="text-5xl mb-6 gradient-text">{{ s.icon }}</div>
+            <h4 class="font-bold text-xl mb-3">{{ s.title }}</h4>
+            <p class="text-gray-600 mb-6">{{ s.desc }}</p>
+            <a href="#" class="text-blue-600 font-semibold inline-flex items-center">
+              Learn more <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="py-16 gradient-bg text-white">
+      <div class="container mx-auto px-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          <div>
+            <h3 class="text-4xl font-bold mb-2">150+</h3>
+            <p class="opacity-90">Projects Completed</p>
+          </div>
+          <div>
+            <h3 class="text-4xl font-bold mb-2">50+</h3>
+            <p class="opacity-90">Happy Clients</p>
+          </div>
+          <div>
+            <h3 class="text-4xl font-bold mb-2">15+</h3>
+            <p class="opacity-90">Team Members</p>
+          </div>
+          <div>
+            <h3 class="text-4xl font-bold mb-2">10+</h3>
+            <p class="opacity-90">Years Experience</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section id="team" class="section-padding">
+      <div class="container mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-blue-600 font-semibold uppercase tracking-wider">Our Team</span>
+          <h3 class="text-4xl font-bold mb-4 mt-2">Meet Our Experts</h3>
+          <p class="text-gray-600 text-lg">Our team of experienced professionals is dedicated to delivering exceptional results for our clients.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div v-for="(emp,i) in employees" :key="i" class="bg-white shadow-lg rounded-2xl overflow-hidden card-hover">
+            <div class="h-48 overflow-hidden">
+              <img :src="emp.photo" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+            </div>
+            <div class="p-6 text-center">
+              <h4 class="text-xl font-bold mb-1">{{ emp.name }}</h4>
+              <p class="text-blue-600 font-medium mb-3">{{ emp.role }}</p>
+              <p class="text-gray-600 text-sm mb-4">{{ emp.bio }}</p>
+              <div class="flex justify-center space-x-3">
+                <a href="#" class="text-gray-400 hover:text-blue-500 transition-colors"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="text-gray-400 hover:text-blue-500 transition-colors"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-gray-400 hover:text-blue-500 transition-colors"><i class="fas fa-envelope"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWS -->
+    <section id="news" class="section-padding bg-gray-100">
+      <div class="container mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-blue-600 font-semibold uppercase tracking-wider">Latest News</span>
+          <h3 class="text-4xl font-bold mb-4 mt-2">From Our Blog</h3>
+          <p class="text-gray-600 text-lg">Stay updated with the latest industry trends and company news.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div v-for="(post,i) in posts" :key="i" class="bg-white rounded-2xl overflow-hidden shadow-md card-hover">
+            <div class="h-48 overflow-hidden">
+              <img :src="post.image" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+            </div>
+            <div class="p-6">
+              <span class="text-sm text-gray-500">{{ post.date }}</span>
+              <h4 class="font-bold text-xl mb-3 mt-1">{{ post.title }}</h4>
+              <p class="text-gray-600 mb-4">{{ post.excerpt }}</p>
+              <a href="#" class="text-blue-600 font-semibold inline-flex items-center">
+                Read more <i class="fas fa-arrow-right ml-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-12">
+          <a href="#" class="px-6 py-3 bg-white text-blue-600 border border-blue-600 rounded-lg font-semibold hover:bg-blue-50 transition-colors inline-flex items-center">
+            View All News <i class="fas fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section-padding">
+      <div class="container mx-auto px-6 max-w-4xl">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-blue-600 font-semibold uppercase tracking-wider">FAQ</span>
+          <h3 class="text-4xl font-bold mb-4 mt-2">Frequently Asked Questions</h3>
+          <p class="text-gray-600 text-lg">Find answers to common questions about our services and processes.</p>
+        </div>
+        <div class="space-y-4">
+          <div v-for="(faq,i) in faqs" :key="i" class="bg-white rounded-xl shadow-md overflow-hidden">
+            <button @click="toggleFaq(i)" class="w-full text-left px-6 py-5 font-semibold flex justify-between items-center hover:bg-gray-50 transition-colors">
+              {{ faq.q }}
+              <span class="text-blue-600 text-xl">{{ faq.open ? "−" : "+" }}</span>
+            </button>
+            <div v-if="faq.open" class="px-6 pb-5 text-gray-600 border-t border-gray-100 pt-4">
+              {{ faq.a }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-16 gradient-bg text-white">
+      <div class="container mx-auto px-6 text-center max-w-3xl">
+        <h3 class="text-4xl font-bold mb-6">Ready to Transform Your Business?</h3>
+        <p class="text-xl mb-8 opacity-90">Contact us today to discuss how our solutions can help drive your business forward.</p>
+        <a href="#contact" class="px-8 py-3 bg-white text-blue-600 rounded-lg font-semibold shadow-lg hover:bg-gray-100 transition-colors inline-flex items-center">
+          Get Started <i class="fas fa-arrow-right ml-2"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section-padding bg-gray-100">
+      <div class="container mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <span class="text-blue-600 font-semibold uppercase tracking-wider">Contact Us</span>
+          <h3 class="text-4xl font-bold mb-4 mt-2">Get In Touch</h3>
+          <p class="text-gray-600 text-lg">Have questions? Reach out to our team anytime.</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-12">
+          <div>
+            <h4 class="text-2xl font-bold mb-6">Send us a message</h4>
+            <form class="space-y-6">
+              <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-gray-700 mb-2">First Name</label>
+                  <input type="text" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                  <label class="block text-gray-700 mb-2">Last Name</label>
+                  <input type="text" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+              </div>
+              <div>
+                <label class="block text-gray-700 mb-2">Email</label>
+                <input type="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+              </div>
+              <div>
+                <label class="block text-gray-700 mb-2">Message</label>
+                <textarea rows="5" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+              </div>
+              <button type="submit" class="px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors">Send Message</button>
+            </form>
+          </div>
+          <div>
+            <h4 class="text-2xl font-bold mb-6">Contact Information</h4>
+            <div class="space-y-6">
+              <div class="flex items-start">
+                <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                  <i class="fas fa-map-marker-alt text-blue-600"></i>
+                </div>
+                <div>
+                  <h5 class="font-semibold">Address</h5>
+                  <p class="text-gray-600">123 Business Avenue, Suite 100<br>Jakarta, Indonesia 12345</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                  <i class="fas fa-phone text-blue-600"></i>
+                </div>
+                <div>
+                  <h5 class="font-semibold">Phone</h5>
+                  <p class="text-gray-600">+62 21 1234 5678</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                  <i class="fas fa-envelope text-blue-600"></i>
+                </div>
+                <div>
+                  <h5 class="font-semibold">Email</h5>
+                  <p class="text-gray-600">info@corpx.com</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                  <i class="fas fa-clock text-blue-600"></i>
+                </div>
+                <div>
+                  <h5 class="font-semibold">Business Hours</h5>
+                  <p class="text-gray-600">Monday - Friday: 9:00 AM - 6:00 PM</p>
+                </div>
+              </div>
+            </div>
+            <div class="mt-8">
+              <h5 class="font-semibold mb-4">Follow Us</h5>
+              <div class="flex space-x-4">
+                <a href="#" class="bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700 transition-colors"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700 transition-colors"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700 transition-colors"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700 transition-colors"><i class="fab fa-instagram"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-gray-300 py-12">
+    <div class="container mx-auto px-6">
+      <div class="grid md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-xl font-bold text-white mb-4">CorpX</h3>
+          <p class="mb-4">Leading provider of digital transformation solutions for businesses worldwide.</p>
+          <div class="flex space-x-3">
+            <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold text-white mb-4">Quick Links</h4>
+          <ul class="space-y-2">
+            <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="#about" class="hover:text-white transition-colors">About</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+            <li><a href="#team" class="hover:text-white transition-colors">Team</a></li>
+            <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold text-white mb-4">Services</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="hover:text-white transition-colors">IT Solutions</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Consulting</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Cloud Services</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Digital Transformation</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Business Strategy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold text-white mb-4">Newsletter</h4>
+          <p class="mb-4">Subscribe to our newsletter for the latest updates.</p>
+          <form class="flex">
+            <input type="email" placeholder="Your email" class="px-4 py-2 rounded-l-lg w-full focus:outline-none text-gray-800">
+            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-r-lg hover:bg-blue-700 transition-colors">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+        <p>© 2025 CorpX. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- VUE SCRIPT -->
+  <script>
+    const { createApp } = Vue
+    createApp({
+      data() {
+        return {
+          services: [
+            { icon: "💻", title: "IT Solutions", desc: "Custom software development, system integration, and IT support tailored to your business needs." },
+            { icon: "📊", title: "Consulting", desc: "Strategic business and technology consulting to help you make informed decisions and drive growth." },
+            { icon: "☁️", title: "Cloud Services", desc: "Scalable cloud hosting, migration, and management solutions to optimize your operations." }
+          ],
+          employees: [
+            { 
+              name: "Budi Santoso", 
+              role: "CEO & Founder", 
+              photo: "https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+              bio: "20+ years of experience in technology and business leadership."
+            },
+            { 
+              name: "Siti Aminah", 
+              role: "Chief Technology Officer", 
+              photo: "https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+              bio: "Expert in digital transformation and enterprise architecture."
+            },
+            { 
+              name: "Agus Wijaya", 
+              role: "Lead Designer", 
+              photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+              bio: "Creative director with a passion for user-centered design."
+            }
+          ],
+          posts: [
+            { 
+              title: "CorpX Launches New Digital Platform", 
+              excerpt: "We are proud to announce our new digital platform designed to streamline business operations...", 
+              image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+              date: "June 15, 2025"
+            },
+            { 
+              title: "5 Tips for Business Growth in 2025", 
+              excerpt: "Here are 5 essential tips to scale your business and stay competitive in the current market...", 
+              image: "https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+              date: "May 28, 2025"
+            },
+            { 
+              title: "Our Journey: From Startup to Industry Leader", 
+              excerpt: "A look back at how CorpX started and the milestones that shaped our journey to becoming an industry leader...", 
+              image: "https://images.unsplash.com/photo-1565688534245-05d6b5be184a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+              date: "April 10, 2025"
+            }
+          ],
+          faqs: [
+            { q: "How can I contact your support team?", a: "You can reach our support team by emailing support@corpx.com or calling our hotline at +62 21 1234 5678 during business hours. We typically respond within 24 hours.", open: false },
+            { q: "Do you offer free consultation sessions?", a: "Yes, we offer a free 30-minute initial consultation to understand your business needs and discuss how our solutions can help. Contact us to schedule a session.", open: false },
+            { q: "Where are your offices located?", a: "Our headquarters is in Jakarta, Indonesia. We also have regional offices in Singapore, Sydney, and San Francisco to serve our global clients.", open: false },
+            { q: "What industries do you specialize in?", a: "We have experience across various industries including finance, healthcare, retail, manufacturing, and technology. Our solutions are tailored to meet specific industry requirements.", open: false },
+            { q: "How long does a typical project take?", a: "Project timelines vary based on complexity and scope. A typical digital transformation project can take anywhere from 3 to 12 months. We provide detailed timelines during the planning phase.", open: false }
+          ]
+        }
+      },
+      methods: {
+        toggleFaq(i) {
+          this.faqs[i].open = !this.faqs[i].open
+        }
+      }
+    }).mount("#app")
+  </script>
+</body>
+</html>

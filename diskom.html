@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Diskominfo Jabar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- SwiperJS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Navbar -->
+  <header class="bg-white shadow sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto flex justify-between items-center py-4 px-6">
+      <!-- Logo -->
+      <div class="flex items-center space-x-3">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Lambang_Jawa_Barat.svg/50px-Lambang_Jawa_Barat.svg.png" alt="Logo" class="h-10">
+        <span class="font-bold text-lg text-sky-700">Diskominfo Jabar</span>
+      </div>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex space-x-6 text-sm font-medium relative">
+        <div class="group relative">
+          <a href="#" class="hover:text-sky-600">Profil</a>
+          <div class="absolute left-0 hidden group-hover:block bg-white shadow-lg rounded mt-2 w-48">
+            <a href="#" class="block px-4 py-2 hover:bg-gray-100">Sejarah</a>
+            <a href="#" class="block px-4 py-2 hover:bg-gray-100">Visi & Misi</a>
+            <a href="#" class="block px-4 py-2 hover:bg-gray-100">Struktur Organisasi</a>
+          </div>
+        </div>
+        <div class="group relative">
+          <a href="#" class="hover:text-sky-600">Informasi</a>
+          <div class="absolute left-0 hidden group-hover:block bg-white shadow-lg rounded mt-2 w-48">
+            <a href="#" class="block px-4 py-2 hover:bg-gray-100">Berita</a>
+            <a href="#" class="block px-4 py-2 hover:bg-gray-100">Agenda</a>
+            <a href="#" class="block px-4 py-2 hover:bg-gray-100">Pengumuman</a>
+          </div>
+        </div>
+        <a href="#" class="hover:text-sky-600">Dokumen & Publikasi</a>
+        <a href="#" class="hover:text-sky-600">PPID</a>
+        <a href="#" class="hover:text-sky-600">Pengaduan</a>
+      </nav>
+
+      <!-- Mobile Hamburger -->
+      <button id="menu-btn" class="md:hidden flex items-center text-sky-700 focus:outline-none">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="menu" class="hidden md:hidden bg-white shadow-lg">
+      <a href="#" class="block px-6 py-2 border-b hover:bg-gray-100">Profil</a>
+      <a href="#" class="block px-6 py-2 border-b hover:bg-gray-100">Informasi</a>
+      <a href="#" class="block px-6 py-2 border-b hover:bg-gray-100">Dokumen & Publikasi</a>
+      <a href="#" class="block px-6 py-2 border-b hover:bg-gray-100">PPID</a>
+      <a href="#" class="block px-6 py-2 hover:bg-gray-100">Pengaduan</a>
+    </div>
+  </header>
+
+  <!-- Hero Section / Slider -->
+  <section class="relative">
+    <div class="swiper mySwiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide relative">
+          <img src="https://via.placeholder.com/1200x500/2563eb/ffffff?text=Digitalisasi+Babarkeun" class="w-full h-[500px] object-cover">
+          <div class="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-center items-center text-center text-white">
+            <h1 class="text-3xl md:text-4xl font-bold mb-4">Digitalisasi 'Babarkeun' Ngawangun Jabar Istimewa</h1>
+            <p class="text-gray-200">Kolaborasi Membangun, Respon Mengabdi & Melayani</p>
+          </div>
+        </div>
+        <div class="swiper-slide relative">
+          <img src="https://via.placeholder.com/1200x500/f43f5e/ffffff?text=Sapawarga" class="w-full h-[500px] object-cover">
+          <div class="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-center items-center text-center text-white">
+            <h1 class="text-3xl md:text-4xl font-bold mb-4">Sapawarga</h1>
+            <p class="text-gray-200">Aplikasi layanan publik untuk masyarakat Jawa Barat</p>
+          </div>
+        </div>
+        <div class="swiper-slide relative">
+          <img src="https://via.placeholder.com/1200x500/22c55e/ffffff?text=Jabar+Digital+Service" class="w-full h-[500px] object-cover">
+          <div class="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-center items-center text-center text-white">
+            <h1 class="text-3xl md:text-4xl font-bold mb-4">Jabar Digital Service</h1>
+            <p class="text-gray-200">Mewujudkan tata kelola pemerintahan berbasis digital</p>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-pagination"></div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+    </div>
+  </section>
+
+  <!-- News Section -->
+  <section class="max-w-6xl mx-auto px-6 py-12">
+    <div class="flex flex-col md:flex-row md:space-x-6">
+      <div class="md:w-2/3">
+        <h2 class="text-xl font-bold mb-4">Terbaru</h2>
+        <div class="bg-white shadow rounded-lg p-4 mb-6">
+          <img src="https://via.placeholder.com/800x400" class="rounded-md mb-4">
+          <h3 class="font-semibold">Rangkaian Kegiatan Rapat Kerja Gubernur Forum...</h3>
+          <p class="text-sm text-gray-600 mt-2">25 Agustus 2025</p>
+        </div>
+      </div>
+      <div class="md:w-1/3">
+        <h2 class="text-xl font-bold mb-4">Agenda</h2>
+        <div class="bg-white shadow rounded-lg p-4">
+          <ul class="space-y-3 text-sm">
+            <li>📌 Penjajakan Pelaksanaan SMB 2025</li>
+            <li>📌 Kurban Idul Adha 1446 H</li>
+            <li>📌 Kepala Dinas Kominfo Baru</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Program Unggulan -->
+  <section class="bg-gray-100 py-12">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-2xl font-bold text-center mb-8">Program Unggulan</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white shadow p-6 rounded-lg">
+          <h3 class="font-semibold mb-2">Ekosistem Data</h3>
+          <p class="text-sm text-gray-600">Integrasi dan pemanfaatan data digital Jawa Barat.</p>
+        </div>
+        <div class="bg-white shadow p-6 rounded-lg">
+          <h3 class="font-semibold mb-2">Portal Jabarprov.go.id</h3>
+          <p class="text-sm text-gray-600">Gerbang utama informasi Provinsi Jawa Barat.</p>
+        </div>
+        <div class="bg-white shadow p-6 rounded-lg">
+          <h3 class="font-semibold mb-2">Sapawarga</h3>
+          <p class="text-sm text-gray-600">Aplikasi layanan publik untuk masyarakat Jabar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Penghargaan -->
+  <section class="max-w-6xl mx-auto px-6 py-12">
+    <h2 class="text-2xl font-bold text-center mb-8">Penghargaan</h2>
+    <div class="flex overflow-x-auto space-x-6 pb-4">
+      <img src="https://via.placeholder.com/150x250" class="rounded-lg shadow">
+      <img src="https://via.placeholder.com/150x250" class="rounded-lg shadow">
+      <img src="https://via.placeholder.com/150x250" class="rounded-lg shadow">
+    </div>
+  </section>
+
+  <!-- Video & Sosial Media -->
+  <section class="bg-gray-50 py-12">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-6">
+      <div>
+        <h2 class="text-xl font-bold mb-4">Tayangan Diskominfo Jabar</h2>
+        <iframe class="w-full aspect-video rounded-lg shadow"
+          src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0"
+          allowfullscreen></iframe>
+      </div>
+      <div>
+        <h2 class="text-xl font-bold mb-4">Sosial Media</h2>
+        <div class="bg-white p-6 rounded-lg shadow">
+          <p class="text-sm">Embed TikTok / Instagram / Twitter di sini</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-sky-900 text-gray-200 py-10">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-4 gap-8">
+      <div>
+        <h3 class="font-semibold mb-3">Alamat</h3>
+        <p>Jl. Tamansari No.55, Bandung</p>
+      </div>
+      <div>
+        <h3 class="font-semibold mb-3">Email</h3>
+        <p>diskominfo@jabarprov.go.id</p>
+      </div>
+      <div>
+        <h3 class="font-semibold mb-3">Telp</h3>
+        <p>+62 22 1234567</p>
+      </div>
+      <div>
+        <h3 class="font-semibold mb-3">Sosial Media</h3>
+        <p>Facebook | Twitter | Instagram</p>
+      </div>
+    </div>
+    <div class="text-center mt-6 text-sm text-gray-400">
+      &copy; 2025 Diskominfo Jabar - Jabar Digital Service
+    </div>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    // Swiper
+    const swiper = new Swiper(".mySwiper", {
+      loop: true,
+      autoplay: { delay: 4000, disableOnInteraction: false },
+      pagination: { el: ".swiper-pagination", clickable: true },
+      navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+    });
+
+    // Mobile Menu
+    document.getElementById("menu-btn").addEventListener("click", () => {
+      const menu = document.getElementById("menu");
+      menu.classList.toggle("hidden");
+    });
+  </script>
+</body>
+</html>

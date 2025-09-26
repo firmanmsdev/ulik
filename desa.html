@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Desa Girimekar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+  <!-- HEADER -->
+  <header class="relative">
+    <img src="https://source.unsplash.com/1600x400/?village,mountain" class="w-full h-60 object-cover" alt="Banner Desa">
+    <div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center text-white">
+      <h1 class="text-3xl font-bold">Desa Girimekar</h1>
+      <p class="text-sm">Kec. Cilengkrang, Kab. Bandung, Provinsi Jawa Barat</p>
+    </div>
+  </header>
+
+  <!-- NAVBAR -->
+  <nav class="bg-teal-600 text-white sticky top-0 z-50">
+    <div class="container mx-auto flex justify-between items-center px-4 py-3">
+      <ul class="flex space-x-6">
+        <li><a href="#" class="hover:underline">Profil Desa</a></li>
+        <li><a href="#" class="hover:underline">Pemerintahan</a></li>
+        <li><a href="#" class="hover:underline">Lembaga</a></li>
+        <li><a href="#" class="hover:underline">Produk Hukum</a></li>
+        <li><a href="#" class="hover:underline">Informasi Publik</a></li>
+      </ul>
+      <button class="bg-white text-teal-600 px-3 py-1 rounded-lg">Login Admin</button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="container mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6 px-4">
+    
+    <!-- ARTIKEL UTAMA -->
+    <section class="lg:col-span-2 space-y-6">
+      <!-- Artikel Besar -->
+      <article class="bg-white shadow rounded-lg overflow-hidden">
+        <img src="https://source.unsplash.com/900x400/?culture" class="w-full h-56 object-cover" alt="Artikel Utama">
+        <div class="p-4">
+          <h2 class="text-xl font-bold mb-2">Pojok Si Cepot di Desa Girimekar</h2>
+          <p class="text-gray-600 text-sm">Musyawarah Desa Khusus Penetapan KPM BLT-DD Untuk Tahun Anggaran 2025</p>
+          <button class="mt-3 text-teal-600 hover:underline">Baca selengkapnya →</button>
+        </div>
+      </article>
+
+      <!-- List Artikel -->
+      <div class="space-y-4">
+        <article class="bg-white shadow rounded-lg p-4">
+          <h3 class="text-lg font-semibold">Pelantikan Ketua RW Masa Bakti 2025-2030</h3>
+          <p class="text-sm text-gray-500">2 Februari 2025 • Administrator</p>
+        </article>
+        <article class="bg-white shadow rounded-lg p-4">
+          <h3 class="text-lg font-semibold">Aktivasi Identitas Kependudukan Digital</h3>
+          <p class="text-sm text-gray-500">1 Maret 2024 • Administrator</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SIDEBAR -->
+    <aside class="space-y-6">
+      <!-- Informasi -->
+      <div class="bg-white shadow rounded-lg p-4">
+        <h4 class="font-bold border-b pb-2 mb-2">Informasi COVID-19</h4>
+        <p class="text-sm">Klik gambar dibawah ini...</p>
+      </div>
+
+      <!-- Peta -->
+      <div class="bg-white shadow rounded-lg p-4">
+        <h4 class="font-bold border-b pb-2 mb-2">Peta Desa</h4>
+        <img src="https://source.unsplash.com/400x200/?map" class="w-full rounded">
+      </div>
+
+      <!-- Statistik -->
+      <div class="bg-white shadow rounded-lg p-4">
+        <h4 class="font-bold border-b pb-2 mb-2">Statistik Penduduk</h4>
+        <div class="h-32 flex items-center justify-center text-gray-500">[Chart]</div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-800 text-gray-300 mt-10">
+    <div class="container mx-auto px-4 py-6 flex flex-col lg:flex-row justify-between items-center">
+      <p>&copy; 2025 Desa Girimekar</p>
+      <div class="flex space-x-4 mt-3 lg:mt-0">
+        <a href="#" class="hover:text-white">Facebook</a>
+        <a href="#" class="hover:text-white">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desa Girimekar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom styles for dropdown menus */
+    .dropdown:hover .dropdown-menu {
+      display: block;
+    }
+    
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      background-color: white;
+      min-width: 200px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      z-index: 1000;
+      border-radius: 0.375rem;
+      overflow: hidden;
+    }
+    
+    .dropdown-menu a {
+      color: #333;
+      padding: 12px 16px;
+      text-decoration: none;
+      display: block;
+      border-bottom: 1px solid #f1f1f1;
+    }
+    
+    .dropdown-menu a:hover {
+      background-color: #f1f1f1;
+      color: #0d9488;
+    }
+    
+    /* Mobile menu styles */
+    .mobile-menu {
+      display: none;
+    }
+    
+    @media (max-width: 768px) {
+      .desktop-menu {
+        display: none;
+      }
+      
+      .mobile-menu {
+        display: block;
+      }
+      
+      .mobile-menu-items {
+        display: none;
+        background-color: #0d9488;
+        position: absolute;
+        width: 100%;
+        left: 0;
+        top: 100%;
+        z-index: 1000;
+      }
+      
+      .mobile-menu-items.active {
+        display: block;
+      }
+      
+      .mobile-menu-items a {
+        display: block;
+        padding: 12px 16px;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+      }
+      
+      .mobile-submenu {
+        display: none;
+        background-color: #0d9488;
+        padding-left: 20px;
+      }
+      
+      .mobile-submenu.active {
+        display: block;
+      }
+      
+      .menu-toggle {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+  <!-- HEADER -->
+  <header class="relative">
+    <img src="https://source.unsplash.com/1600x400/?village,mountain" class="w-full h-60 object-cover" alt="Banner Desa">
+    <div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center text-white">
+      <h1 class="text-3xl font-bold">Desa Girimekar</h1>
+      <p class="text-sm">Kec. Cilengkrang, Kab. Bandung, Provinsi Jawa Barat</p>
+    </div>
+  </header>
+
+  <!-- NAVBAR -->
+  <nav class="bg-teal-600 text-white sticky top-0 z-50">
+    <div class="container mx-auto flex justify-between items-center px-4 py-3">
+      <!-- Desktop Menu -->
+      <ul class="desktop-menu flex space-x-6">
+        <li class="dropdown relative">
+          <a href="#" class="hover:underline flex items-center">Profil Desa <i class="fas fa-chevron-down ml-1 text-xs"></i></a>
+          <div class="dropdown-menu">
+            <a href="#">Sejarah Desa</a>
+            <a href="#">Visi & Misi</a>
+            <a href="#">Demografi</a>
+            <a href="#">Potensi Desa</a>
+          </div>
+        </li>
+        <li class="dropdown relative">
+          <a href="#" class="hover:underline flex items-center">Pemerintahan <i class="fas fa-chevron-down ml-1 text-xs"></i></a>
+          <div class="dropdown-menu">
+            <a href="#">Struktur Organisasi</a>
+            <a href="#">Perangkat Desa</a>
+            <a href="#">Badan Permusyawaratan Desa</a>
+            <a href="#">Laporan Kinerja</a>
+          </div>
+        </li>
+        <li class="dropdown relative">
+          <a href="#" class="hover:underline flex items-center">Lembaga <i class="fas fa-chevron-down ml-1 text-xs"></i></a>
+          <div class="dropdown-menu">
+            <a href="#">LPMD</a>
+            <a href="#">PKK</a>
+            <a href="#">Karang Taruna</a>
+            <a href="#">BUMDes</a>
+          </div>
+        </li>
+        <li class="dropdown relative">
+          <a href="#" class="hover:underline flex items-center">Produk Hukum <i class="fas fa-chevron-down ml-1 text-xs"></i></a>
+          <div class="dropdown-menu">
+            <a href="#">Peraturan Desa</a>
+            <a href="#">Peraturan Kepala Desa</a>
+            <a href="#">Keputusan Kepala Desa</a>
+            <a href="#">Produk Hukum Lainnya</a>
+          </div>
+        </li>
+        <li class="dropdown relative">
+          <a href="#" class="hover:underline flex items-center">Informasi Publik <i class="fas fa-chevron-down ml-1 text-xs"></i></a>
+          <div class="dropdown-menu">
+            <a href="#">Berita Desa</a>
+            <a href="#">Pengumuman</a>
+            <a href="#">Galeri Foto</a>
+            <a href="#">Galeri Video</a>
+            <a href="#">Data Statistik</a>
+          </div>
+        </li>
+      </ul>
+      
+      <!-- Mobile Menu Toggle -->
+      <div class="mobile-menu">
+        <button id="menuToggle" class="text-white focus:outline-none">
+          <i class="fas fa-bars text-xl"></i>
+        </button>
+        <div id="mobileMenuItems" class="mobile-menu-items">
+          <a href="#" class="flex justify-between items-center" onclick="toggleSubmenu('profil')">
+            Profil Desa <i class="fas fa-chevron-down"></i>
+          </a>
+          <div id="profil" class="mobile-submenu">
+            <a href="#">Sejarah Desa</a>
+            <a href="#">Visi & Misi</a>
+            <a href="#">Demografi</a>
+            <a href="#">Potensi Desa</a>
+          </div>
+          
+          <a href="#" class="flex justify-between items-center" onclick="toggleSubmenu('pemerintahan')">
+            Pemerintahan <i class="fas fa-chevron-down"></i>
+          </a>
+          <div id="pemerintahan" class="mobile-submenu">
+            <a href="#">Struktur Organisasi</a>
+            <a href="#">Perangkat Desa</a>
+            <a href="#">Badan Permusyawaratan Desa</a>
+            <a href="#">Laporan Kinerja</a>
+          </div>
+          
+          <a href="#" class="flex justify-between items-center" onclick="toggleSubmenu('lembaga')">
+            Lembaga <i class="fas fa-chevron-down"></i>
+          </a>
+          <div id="lembaga" class="mobile-submenu">
+            <a href="#">LPMD</a>
+            <a href="#">PKK</a>
+            <a href="#">Karang Taruna</a>
+            <a href="#">BUMDes</a>
+          </div>
+          
+          <a href="#" class="flex justify-between items-center" onclick="toggleSubmenu('hukum')">
+            Produk Hukum <i class="fas fa-chevron-down"></i>
+          </a>
+          <div id="hukum" class="mobile-submenu">
+            <a href="#">Peraturan Desa</a>
+            <a href="#">Peraturan Kepala Desa</a>
+            <a href="#">Keputusan Kepala Desa</a>
+            <a href="#">Produk Hukum Lainnya</a>
+          </div>
+          
+          <a href="#" class="flex justify-between items-center" onclick="toggleSubmenu('informasi')">
+            Informasi Publik <i class="fas fa-chevron-down"></i>
+          </a>
+          <div id="informasi" class="mobile-submenu">
+            <a href="#">Berita Desa</a>
+            <a href="#">Pengumuman</a>
+            <a href="#">Galeri Foto</a>
+            <a href="#">Galeri Video</a>
+            <a href="#">Data Statistik</a>
+          </div>
+        </div>
+      </div>
+      
+      <button class="bg-white text-teal-600 px-3 py-1 rounded-lg hidden md:block">Login Admin</button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="container mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6 px-4">
+    
+    <!-- ARTIKEL UTAMA -->
+    <section class="lg:col-span-2 space-y-6">
+      <!-- Artikel Besar -->
+      <article class="bg-white shadow rounded-lg overflow-hidden">
+        <img src="https://source.unsplash.com/900x400/?culture" class="w-full h-56 object-cover" alt="Artikel Utama">
+        <div class="p-4">
+          <h2 class="text-xl font-bold mb-2">Pojok Si Cepot di Desa Girimekar</h2>
+          <p class="text-gray-600 text-sm">Musyawarah Desa Khusus Penetapan KPM BLT-DD Untuk Tahun Anggaran 2025</p>
+          <button class="mt-3 text-teal-600 hover:underline">Baca selengkapnya →</button>
+        </div>
+      </article>
+
+      <!-- List Artikel -->
+      <div class="space-y-4">
+        <article class="bg-white shadow rounded-lg p-4">
+          <h3 class="text-lg font-semibold">Pelantikan Ketua RW Masa Bakti 2025-2030</h3>
+          <p class="text-sm text-gray-500">2 Februari 2025 • Administrator</p>
+        </article>
+        <article class="bg-white shadow rounded-lg p-4">
+          <h3 class="text-lg font-semibold">Aktivasi Identitas Kependudukan Digital</h3>
+          <p class="text-sm text-gray-500">1 Maret 2024 • Administrator</p>
+        </article>
+        <article class="bg-white shadow rounded-lg p-4">
+          <h3 class="text-lg font-semibold">Festival Budaya Desa Girimekar 2024</h3>
+          <p class="text-sm text-gray-500">15 April 2024 • Administrator</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SIDEBAR -->
+    <aside class="space-y-6">
+      <!-- Informasi -->
+      <div class="bg-white shadow rounded-lg p-4">
+        <h4 class="font-bold border-b pb-2 mb-2">Informasi COVID-19</h4>
+        <p class="text-sm">Klik gambar dibawah ini...</p>
+        <img src="https://source.unsplash.com/400x200/?health" class="w-full rounded mt-2">
+      </div>
+
+      <!-- Peta -->
+      <div class="bg-white shadow rounded-lg p-4">
+        <h4 class="font-bold border-b pb-2 mb-2">Peta Desa</h4>
+        <img src="https://source.unsplash.com/400x200/?map" class="w-full rounded">
+      </div>
+
+      <!-- Statistik -->
+      <div class="bg-white shadow rounded-lg p-4">
+        <h4 class="font-bold border-b pb-2 mb-2">Statistik Penduduk</h4>
+        <div class="h-32 flex items-center justify-center text-gray-500 bg-gray-100 rounded">
+          <div class="text-center">
+            <p class="text-sm">Total Penduduk: 5.250</p>
+            <p class="text-sm">Laki-laki: 2.650</p>
+            <p class="text-sm">Perempuan: 2.600</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Kontak -->
+      <div class="bg-white shadow rounded-lg p-4">
+        <h4 class="font-bold border-b pb-2 mb-2">Kontak Kami</h4>
+        <div class="space-y-2 text-sm">
+          <p><i class="fas fa-map-marker-alt mr-2 text-teal-600"></i> Jl. Desa Girimekar No. 123</p>
+          <p><i class="fas fa-phone mr-2 text-teal-600"></i> (022) 1234567</p>
+          <p><i class="fas fa-envelope mr-2 text-teal-600"></i> info@desagirimekar.id</p>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-800 text-gray-300 mt-10">
+    <div class="container mx-auto px-4 py-6 flex flex-col lg:flex-row justify-between items-center">
+      <div class="text-center lg:text-left">
+        <p class="font-bold text-lg mb-2">Desa Girimekar</p>
+        <p>Kec. Cilengkrang, Kab. Bandung, Jawa Barat</p>
+        <p>&copy; 2025 Desa Girimekar. Semua hak dilindungi.</p>
+      </div>
+      <div class="flex space-x-4 mt-3 lg:mt-0">
+        <a href="#" class="hover:text-white"><i class="fab fa-facebook text-xl"></i></a>
+        <a href="#" class="hover:text-white"><i class="fab fa-instagram text-xl"></i></a>
+        <a href="#" class="hover:text-white"><i class="fab fa-youtube text-xl"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle functionality
+    document.getElementById('menuToggle').addEventListener('click', function() {
+      const menuItems = document.getElementById('mobileMenuItems');
+      menuItems.classList.toggle('active');
+    });
+    
+    // Function to toggle submenus in mobile view
+    function toggleSubmenu(id) {
+      event.preventDefault();
+      const submenu = document.getElementById(id);
+      submenu.classList.toggle('active');
+    }
+    
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', function(event) {
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileMenuItems = document.getElementById('mobileMenuItems');
+      
+      if (!menuToggle.contains(event.target) && !mobileMenuItems.contains(event.target)) {
+        mobileMenuItems.classList.remove('active');
+        
+        // Also close all submenus
+        const submenus = document.querySelectorAll('.mobile-submenu');
+        submenus.forEach(submenu => {
+          submenu.classList.remove('active');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
