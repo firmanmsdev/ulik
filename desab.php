@@ -256,7 +256,7 @@
 
                     <!-- Card 1 -->
                     <div class="p-4 border rounded-lg hover:shadow-md transition">
-                        <h3 class="font-semibold text-teal-700">Ekosistem Data</h3>
+                        <h3 class="font-semibold text-teal-700">Informasi Layanan</h3>
                         <p class="text-sm text-gray-600">Portal terintegrasi untuk pengelolaan data Jawa Barat.</p>
                         <a href="#" class="text-teal-600 text-sm font-medium mt-2 inline-block">Selengkapnya →</a>
                     </div>
